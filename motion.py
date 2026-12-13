@@ -1,4 +1,4 @@
-"""Lokalni otklon niti i prigušeni povratak na putanju."""
+"""Lokalni otklon niti i postupni povratak na putanju."""
 import math
 import numpy as np
 from ribbon import X, COUNTS
@@ -29,7 +29,7 @@ class Motion:
             # Otklon prema gore ili dolje, bez lomljenja redoslijeda stupaca.
             target = strength * (58 + 42 * self.energy) * weight * np.tanh(dy / 14)
 
-        # Kratki koraci održavaju povratak stabilnim i kad se prikaz uspori.
+        # Kratki koraci stabiliziraju povratak i kad se prikaz uspori.
         steps = math.ceil(dt * 120)
         step = dt / steps
         for _ in range(steps):

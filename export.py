@@ -1,4 +1,4 @@
-"""Pregled i spremanje čistog kadra bez kontrola."""
+"""Pregled i spremanje kadra bez kontrola."""
 from datetime import datetime
 from pathlib import Path
 

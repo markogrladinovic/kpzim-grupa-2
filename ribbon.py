@@ -10,7 +10,7 @@ FRACTIONS = np.arange(STEP, dtype=np.float32) / STEP
 
 
 def paths(index, seconds, phase):
-    """Svaka nit ima svoj položaj na vrpci, od -1 do 1."""
+    """Svaka nit ima svoju koordinatu na vrpci, od -1 do 1."""
     u = X / WIDTH
     across = np.linspace(-1, 1, COUNTS[index], dtype=np.float32)[:, None]
     angle = seconds * (0.32, -0.26, 0.21)[index] + phase
@@ -19,7 +19,7 @@ def paths(index, seconds, phase):
     centre += 52 * np.sin(1.64 * wave + 1.2 * index - angle * 0.65)
     centre += 24 * np.cos(3.8 * u + 0.56 * seconds + index)
 
-    # Promjenom predznaka širine niti prelaze jedna preko druge.
+    # Kad se predznak razmaka promijeni, niti prelaze jedna preko druge.
     twist = (5.5 + 0.75 * index) * u + 1.7 * index - angle * 0.8
     spread = HALF_WIDTHS[index] * np.cos(twist)
     fold = 26 * np.sin(twist + 0.6) * (1 - across ** 2)
@@ -27,11 +27,11 @@ def paths(index, seconds, phase):
 
 
 def smooth(points):
-    """Catmull-Rom interpolacija između susjednih kontrolnih točaka."""
+    """Catmull-Rom interpolacija susjednih uzoraka putanje."""
     padded = np.pad(points, ((0, 0), (1, 1)), mode="edge")
     a, b = padded[:, :-3], padded[:, 1:-2]
     c, d = padded[:, 2:-1], padded[:, 3:]
-    # Vrijednost i nagib na početku i na kraju svakog segmenta.
+    # Vrijednost i nagib na oba kraja svakog segmenta.
     start = (c - a) * 0.5
     end = (d - b) * 0.5
     quadratic = 3 * (c - b) - 2 * start - end

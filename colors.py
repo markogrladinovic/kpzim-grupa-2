@@ -1,4 +1,4 @@
-"""Palete, intenzitet pojedinih niti i raspršeni sjaj."""
+"""Palete, intenzitet pojedinih niti i sjaj."""
 import numpy as np
 from PIL import Image, ImageChops, ImageFilter
 from ribbon import WIDTH, HEIGHT, COUNTS
@@ -37,7 +37,7 @@ def render(y, colors):
         colors = colors * visible[..., None]
         y = np.clip(y, 0, HEIGHT - 2)
 
-    # Dodaj međutočke samo na strmim dijelovima gdje bi nit bila isprekidana.
+    # Popuni praznine na strmim dijelovima gdje bi nit bila isprekidana.
     delta = np.diff(y, axis=1)
     strands, col = np.where(np.abs(delta) > 1.4)
     distances = delta[strands, col]
@@ -57,7 +57,7 @@ def render(y, colors):
         fraction = np.vstack((fraction, (mid_y - mid_row).astype(np.float32)[:, None]))
         rgb = np.vstack((rgb, np.repeat(colors[strands, col], extra, axis=0)))
 
-    # Ravan indeks omogućuje brzo zbrajanje više niti na istom pikselu.
+    # Ravan indeks ubrzava zbrajanje doprinosa svih niti na istom pikselu.
     pixels = np.zeros(HEIGHT * WIDTH * 3, dtype=np.uint16)
     lower = (rgb * fraction).astype(np.uint16)
     upper = rgb.astype(np.uint16) - lower
@@ -67,7 +67,7 @@ def render(y, colors):
     pixels = pixels.reshape(HEIGHT, WIDTH, 3)
     frame = Image.fromarray(np.minimum(pixels, 255).astype(np.uint8))
 
-    # Sjaj računamo na manjoj slici da ostale niti zadrže oštre rubove.
+    # Za sjaj koristi manju kopiju slike kako bi izvorne niti ostale jasne.
     small = frame.reduce(8)
     glow = small.filter(ImageFilter.GaussianBlur(2.4))
     glow = glow.resize(frame.size, Image.Resampling.BILINEAR)
