@@ -69,7 +69,7 @@ Dogovorena područja odgovornosti za razvoj i provjeru prototipa.
 
 ## Korištenje AI alata
 
-Grupa je odabrala ideju i podijelila zaduženja. Marko je razradio izgled vrpci i odabrao odmicanje niti od miša. ChatGPT (Codex) izradio je početnu implementaciju modula, automatizirane provjere, GIF i nacrt dokumentacije na temelju tih odluka.
+Grupa je odabrala ideju i podijelila zaduženja te je razradila izgled vrpci i odabrala odmicanje niti od miša. ChatGPT (Codex) izradio je početnu implementaciju modula i automatizirane provjere.
 
 ## Licenca ovog rada
 
